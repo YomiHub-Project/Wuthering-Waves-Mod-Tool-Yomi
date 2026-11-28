@@ -1,40 +1,89 @@
-# Wuthering-Waves-Mod-Tool-Yomi
+<p align="center">
+  <a href="https://github.com/YomiHub-Project/Yomi-Game-Mode"><img width=120px height=120px src="https://raw.githubusercontent.com/YomiHub-Project/Yomi-Logo/main/Yomi-Game%20Mode.png" alt="Yomi-Game Mod Launcher"></a>
+  
+</p>
 
-> Extension **Wuthering Waves** cho [Yomi-Game Mod Launcher](https://github.com/YomiHub-Project/Yomi-Game-Mode) — Bộ cài mod WWMI (3Dmigoto) + quản lý mod .pak cho Wuthering Waves.
-> Extension **Wuthering Waves** for Yomi-Game Mod Launcher — WWMI (3Dmigoto) mod tool + .pak mod manager for Wuthering Waves.
+<h3 align="center">Wuthering-Waves-Mod-Tool-Yomi</h3>
 
-## Mục lục / Table of contents
-- [Giới thiệu](#giới-thiệu--about)
-- [Cài đặt](#cài-đặt--installation)
-- [Định dạng](#định-dạng-extensionjson--format)
-- [Đóng góp](#đóng-góp--contributing)
-- [Giấy phép](#giấy-phép--license)
+<div align="center">
 
-## Giới thiệu / About
-Mỗi game trong Yomi-Game Mod Launcher là một *extension* (theo mô hình kho extension của Aniyomi / Mangayomi).
-Kho này chỉ chứa tệp mô tả `extension.json` — **không chứa mã thực thi**. Launcher đọc tệp qua
-`https://raw.githubusercontent.com/YomiHub-Project/Wuthering-Waves-Mod-Tool-Yomi/main/extension.json`.
+[![Status](https://img.shields.io/badge/status-active-success.svg)]()
+[![Extension](https://img.shields.io/badge/extension-wuwa%201.0.2-blue.svg)](extension.json)
+[![Launcher](https://img.shields.io/badge/launcher-%E2%89%A5%200.0.2-orange.svg)](https://github.com/YomiHub-Project/Yomi-Game-Mode/releases)
+[![License](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 
-- Mã extension: `wuwa` · phiên bản `1.0.0` · cần launcher ≥ `0.0.2`
-- Importer 3Dmigoto: `WWMI` (gói `SpectrumQT/WWMI-Package`)
-- Tệp thực thi game: `Wuthering Waves.exe`, `Client-Win64-Shipping.exe`
-- Nguồn tìm mod / Mod search: GameBanana (game id 20357), Nexus Mods (`wutheringwaves`)
-- Mod `.pak` (Unreal) folder: `Client\Content\Paks\~mod`
+</div>
 
-## Cài đặt / Installation
-Extension chính thức được nhúng sẵn trong launcher 0.0.2+. Để cập nhật hoặc cài lại:
-**Cài đặt → Extension → Kiểm tra cập nhật extension** (hoặc **Thêm repo extension** và nhập `YomiHub-Project/Wuthering-Waves-Mod-Tool-Yomi`).
+---
 
-The official extension ships inside launcher 0.0.2+. To update/reinstall: **Settings → Extensions → Check for extension updates**
-(or **Add extension repo** → `YomiHub-Project/Wuthering-Waves-Mod-Tool-Yomi`).
+<p align="center"> Extension <b>Wuthering Waves</b> cho <a href="https://github.com/YomiHub-Project/Yomi-Game-Mode">Yomi-Game Mod Launcher</a>: Bộ cài mod WWMI (3Dmigoto) + quản lý mod .pak cho Wuthering Waves.
+    <br> Wuthering Waves extension for Yomi-Game Mod Launcher: WWMI (3Dmigoto) mod tool + .pak mod manager for Wuthering Waves.
+</p>
 
-## Định dạng `extension.json` / Format
-Xem đặc tả đầy đủ tại [`docs/SPEC_0.0.2.md` §3](https://github.com/YomiHub-Project/Yomi-Game-Mode/blob/main/docs/SPEC_0.0.2.md).
-Quy tắc bảo mật: chỉ nhận repo `github.com`, `id` dạng `[a-z0-9_-]{1,24}`, `package` chỉ là tên kho GitHub (launcher không chạy mã từ extension).
+## 📝 Mục lục / Table of Contents
+- [Giới thiệu / About](#about)
+- [Bắt đầu / Getting Started](#getting_started)
+- [Sử dụng / Usage](#usage)
+- [Kiểm thử / Running the tests](#tests)
+- [Phát hành / Deployment](#deployment)
+- [Xây dựng bằng / Built Using](#built_using)
+- [Đóng góp / Contributing](#contributing)
+- [Tác giả / Authors](#authors)
+- [Ghi nhận / Acknowledgements](#acknowledgement)
 
-## Đóng góp / Contributing
-Mở issue / pull request. Khi đổi `extension.json` hãy tăng `version` để launcher nhận bản cập nhật.
+## 🧐 Giới thiệu / About <a name = "about"></a>
+Mỗi game trong Yomi-Game Mod Launcher là một *extension* (mô hình kho extension của Aniyomi / Mangayomi / Nekoyomi).
+Kho này chỉ chứa tệp mô tả `extension.json` (dữ liệu, **không có mã thực thi**). Từ launcher **0.0.5**, extension **không còn được nhúng sẵn**: launcher đọc danh sách từ website [Yomi-Website / game-mod](https://yomihub-project.github.io/Yomi-Website/game-mod/) rồi tải `extension.json` từ kho này.
+
+| | |
+|---|---|
+| Mã extension | `wuwa` |
+| Phiên bản | `1.0.2` (cần launcher ≥ `0.0.2`) |
+| Kiểu mod | 3Dmigoto (WWMI) + .pak |
+| Tệp game | `Wuthering Waves.exe`, `Client-Win64-Shipping.exe` |
+| Nguồn tìm mod | GameBanana (game id 20357); Nexus Mods (`wutheringwaves`); ModDB, ModWorkshop (tìm toàn trang theo tên game) |
+
+- Tab mod .pak (Unreal) quản lý thư mục `~mod`.
+- Chỉ hỗ trợ **mod hình ảnh/skin**. Không có bot, macro, chỉnh bộ nhớ, vượt anti-cheat hay gian lận.
+
+## 🏁 Bắt đầu / Getting Started <a name = "getting_started"></a>
+### Yêu cầu / Prerequisites
+- [Yomi-Game Mod Launcher](https://github.com/YomiHub-Project/Yomi-Game-Mode/releases/latest) ≥ `0.0.2` (Windows 7 SP1+ x86/x64, Windows 10+ ARM64, Linux qua Wine/Proton).
+- Đã cài Wuthering Waves bản PC.
+
+### Cài đặt / Installing
+1. Mở launcher → **Cài đặt → Extension → Kho Extension** → chọn **Wuthering Waves** → **Cài đặt** (hoặc **Cài tất cả extension chính thức**).
+2. Hoặc **Thêm Repo Extension** → dán `YomiHub-Project/Wuthering-Waves-Mod-Tool-Yomi` (hoặc link website `https://yomihub-project.github.io/Yomi-Website/game-mod/`).
+
+Open the launcher → **Settings → Extensions → Extension catalog** → **Wuthering Waves** → **Install**, or **Add extension repo** → `YomiHub-Project/Wuthering-Waves-Mod-Tool-Yomi`.
+
+## 🎈 Sử dụng / Usage <a name="usage"></a>
+1. Chọn **Wuthering Waves** ở thanh bên → **Tự dò** hoặc **Chọn tệp game**.
+2. **Nhập mod** (.zip/.7z/.rar/.tar/.gz/.xz/.cab/.iso, tệp chia phần, hoặc thư mục) hoặc **Tìm mod** trên các website ở trên.
+3. Bật/tắt mod, preset, Mod Menu/Skin Menu (chỉ đổi skin), **Chạy game**.
+4. Bật/tắt extension này: **Cài đặt → Extension** (game ẩn/hiện ở thanh bên, mod được giữ nguyên).
+
+> ⚠️ Mod có thể vi phạm điều khoản dịch vụ của game. Người dùng tự chịu rủi ro với tài khoản của mình.
+
+## 🔧 Kiểm thử / Running the tests <a name = "tests"></a>
+Launcher kiểm tra `extension.json` khi cài (JSON hợp lệ, `id` an toàn, tên exe không chứa đường dẫn, `assetRoot`/`pakSubdir` không thoát khỏi thư mục game, `minAppVersion`). Kiểm thử tự động: `YomiGameModLauncher.exe --selftest --exit --ext-dir <thư mục chứa extension.json>`.
+
+## 🚀 Phát hành / Deployment <a name = "deployment"></a>
+Sửa `extension.json` → tăng `version` → push lên `main` → cập nhật số phiên bản trong `game-mod/extensions.json` của [Yomi-Website](https://github.com/YomiHub-Project/Yomi-Website). Launcher hiện **"Có bản cập nhật"** trong Cài đặt → Extension.
+
+## ⛏️ Xây dựng bằng / Built Using <a name = "built_using"></a>
+- JSON (schema 1) — [Hướng dẫn tạo Extension](https://github.com/YomiHub-Project/Yomi-Game-Mode/blob/main/docs/EXTENSION_GUIDE.md)
+- [Yomi-Game Mod Launcher](https://github.com/YomiHub-Project/Yomi-Game-Mode) — C++17 / Win32 native
+
+## 🤝 Đóng góp / Contributing <a name = "contributing"></a>
+Mở issue hoặc pull request. Mọi thay đổi phải giữ nguyên tắc: chỉ mod hình ảnh, không gian lận, không đóng gói tài sản thương hiệu.
+
+## ✍️ Tác giả / Authors <a name = "authors"></a>
+- [YomiHub-Project](https://github.com/YomiHub-Project) — Publisher: **Yomi-Project**
+
+## 🎉 Ghi nhận / Acknowledgements <a name = "acknowledgement"></a>
+- Tham khảo: SpectrumQT/WWMI-Package, FateRiddle/wuwa-mod, JiuYue-sky/dsh-ww-auto-model-extractor; mô hình extension của Aniyomi / Mangayomi / Nekoyomi.
+- Tên, logo và nhãn hiệu game thuộc về chủ sở hữu tương ứng; dự án không liên kết với nhà phát hành.
 
 ## Giấy phép / License
-GPL-3.0 — xem [LICENSE](LICENSE). Tên và nhãn hiệu game thuộc về chủ sở hữu tương ứng; dự án không liên kết với nhà phát hành.
-Chỉ hỗ trợ mod hình ảnh (3Dmigoto / .pak skin); không hỗ trợ cheat hay vượt anti-cheat.
+GPL-3.0 — xem [LICENSE](LICENSE).
